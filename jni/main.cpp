@@ -11,7 +11,7 @@ MYMODCFG(local.grovedriveby, GroveDriveby, 1.0, user)
 // ETAPA 1 = so detecta os membros no carro e mostra uma mensagem ao buzinar
 // ETAPA 2 = + escolhe o alvo (pedestre/carro mais perto) e informa na mensagem
 // ETAPA 3 = + manda o drive-by de verdade
-#define STAGE        2
+#define STAGE        3
 #define MAX_DIST     60.0f
 #define COOLDOWN_MS  4000
 // ================================================================
