@@ -156,17 +156,17 @@ DECL_HOOKv(PlayerPed_ProcessControl, void* self)
     g_everCmd = true; g_lastCmd = now;
 
     char msg[96];
-    if(n == 0) { Say("No Grove members in the car."); return; }
+    if(n == 0) { Say("No Grove member at the car!."); return; }
 
 #if STAGE == 1
-    snprintf(msg, sizeof(msg), "Grove in car: %d. (stage 1: detection only)", n);
+    snprintf(msg, sizeof(msg), "Grove no carro: %d. (etapa 1: so deteccao)", n);
     Say(msg);
 #else
     bool isVeh = false; float dist = 0;
     void* target = FindTarget(ped, veh, members, n, &isVeh, &dist);
-    if(!target) { snprintf(msg, sizeof(msg), "Grove in car: %d. No target nearby.", n); Say(msg); return; }
+    if(!target) { snprintf(msg, sizeof(msg), "Grove no carro: %d. Nenhum alvo por perto.", n); Say(msg); return; }
   #if STAGE == 2
-    snprintf(msg, sizeof(msg), "Grove: %d. Target: %s at %d m. (stage 2)", n, isVeh ? "CAR" : "PEDESTRIAN", (int)dist);
+    snprintf(msg, sizeof(msg), "Grove: %d. Alvo: %s a %d m. (etapa 2)", n, isVeh ? "CARRO" : "PEDESTRE", (int)dist);
     Say(msg);
   #else
     int sent = 0;
@@ -182,7 +182,7 @@ DECL_HOOKv(PlayerPed_ProcessControl, void* self)
         AddTaskPrimaryMaybeInGroup(intel, task, false);
         ++sent;
     }
-    snprintf(msg, sizeof(msg), "Drive-by! %d shooting at %s at %d m.", sent, isVeh ? "CAR" : "PEDESTRIAN", (int)dist);
+    snprintf(msg, sizeof(msg), "Drive-by! %d shooting in a %s at %d m.", sent, isVeh ? "CAR" : "PED", (int)dist);
     Say(msg);
   #endif
 #endif
